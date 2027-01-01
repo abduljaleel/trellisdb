@@ -24,7 +24,8 @@
     "embedded"
   ],
   "bin": {
-    "trellis": "bin/trellis.mjs"
+    "trellis": "bin/trellis.mjs",
+    "trellisdb": "bin/trellis.mjs"
   },
   "files": [
     "bin",
