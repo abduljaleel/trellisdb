@@ -7,7 +7,7 @@ versioned documents — four Node modules and zero npm dependencies.
 [![dependencies](https://img.shields.io/badge/dependencies-0-fff100)](package.json)
 [![tests](https://img.shields.io/badge/tests-10%20passing-1a1a1a)](#tests)
 [![license](https://img.shields.io/badge/license-MIT-1a1a1a)](LICENSE)
-[![site](https://img.shields.io/badge/site-abduljaleel.github.io%2Ftrellisdb-2eafff)](https://abduljaleel.github.io/trellisdb/)
+[![site](https://img.shields.io/badge/site-abduljaleel.xyz%2Ftrellisdb-2eafff)](https://abduljaleel.xyz/trellisdb/)
 
 ![Trellis landing page](docs/screenshot-hero.png)
 
@@ -77,7 +77,7 @@ curl -s -X POST localhost:8787/v1/collections/people/query \
 
 ### Try the filter language
 
-The [landing page](https://abduljaleel.github.io/trellisdb/) runs a live playground over five
+The [landing page](https://abduljaleel.xyz/trellisdb/) runs a live playground over five
 sample rows, with operator chips and a response table — no server needed.
 
 ![Playground](docs/screenshot-playground.png)

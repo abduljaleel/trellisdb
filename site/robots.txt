@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abduljaleel.github.io/trellisdb/sitemap.xml
+Sitemap: https://abduljaleel.xyz/trellisdb/sitemap.xml
