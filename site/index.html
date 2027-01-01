@@ -4,9 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trellis — a JSON document database in one file</title>
-<meta name="description" content="Trellis is a small JSON document database: SQLite storage, a REST API, JSON filters, versioned documents, zero dependencies.">
-<meta name="color-scheme" content="dark">
+
+<meta name="description" content="Trellis is a small JSON document database: JSON documents stored in SQLite and queried over a REST API with JSON filters. Zero dependencies, runs on Node 22.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fafafa">
+<meta name="author" content="abduljaleel">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="keywords" content="json document database, sqlite database, embedded database, node.js database, rest api, nosql, document store, json filter, self-hosted database">
+
+<link rel="canonical" href="https://trellis-db.sandboxes.club/">
+<link rel="alternate" type="text/plain" href="https://trellis-db.sandboxes.club/llms.txt" title="LLM-friendly summary">
 <link rel="stylesheet" href="style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trellis">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://trellis-db.sandboxes.club/">
+<meta property="og:title" content="Trellis — a JSON document database in one file">
+<meta property="og:description" content="JSON documents stored in SQLite, queried over a REST API with JSON filters. Zero dependencies, runs on Node 22.">
+<meta property="og:image" content="https://trellis-db.sandboxes.club/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trellis — a JSON document database in one file: SQLite storage, REST API, JSON filters.">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trellis — a JSON document database in one file">
+<meta name="twitter:description" content="JSON documents stored in SQLite, queried over a REST API with JSON filters. Zero dependencies, runs on Node 22.">
+<meta name="twitter:image" content="https://trellis-db.sandboxes.club/og-image.png">
+<meta name="twitter:image:alt" content="Trellis — a JSON document database in one file.">
+
+<!-- Structured data: product, source repo and the FAQ answers -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://trellis-db.sandboxes.club/#website",
+      "url": "https://trellis-db.sandboxes.club/",
+      "name": "Trellis",
+      "description": "A JSON document database in one file: SQLite storage, a REST API and JSON filters, with zero dependencies.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://github.com/abduljaleel#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://trellis-db.sandboxes.club/#software",
+      "name": "Trellis",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Linux, Windows",
+      "description": "An embedded JSON document database: documents are stored in SQLite and queried over a REST API with a JSON filter language. No npm dependencies; requires Node 22.",
+      "softwareVersion": "0.1.0",
+      "programmingLanguage": "JavaScript",
+      "runtimePlatform": "Node.js 22.5 or newer",
+      "url": "https://trellis-db.sandboxes.club/",
+      "sameAs": ["https://github.com/abduljaleel/trellisdb"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "JSON documents stored in SQLite",
+        "REST API over HTTP",
+        "JSON filter language: $eq, $ne, $gt, $gte, $lt, $lte, $in, $nin, $exists, $contains, $like, $and, $or",
+        "Document versioning on every write",
+        "Atomic batch inserts",
+        "Bearer key authentication",
+        "Zero npm dependencies"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/abduljaleel/trellisdb#source",
+      "name": "trellisdb",
+      "codeRepository": "https://github.com/abduljaleel/trellisdb",
+      "programmingLanguage": "JavaScript",
+      "runtimePlatform": "Node.js",
+      "description": "Source code for Trellis, a JSON document database on SQLite with a REST API.",
+      "targetProduct": { "@id": "https://trellis-db.sandboxes.club/#software" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://github.com/abduljaleel#person",
+      "name": "abduljaleel",
+      "url": "https://github.com/abduljaleel"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://trellis-db.sandboxes.club/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Trellis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trellis is a small JSON document database. It stores JSON documents in SQLite and exposes them over a REST API with a JSON filter language. It is written in JavaScript for Node 22 and has no npm dependencies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install and start Trellis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is nothing to install. Trellis needs Node 22.5 or newer and uses the built-in node:sqlite module. Clone the repository, run node server.mjs, and it listens on http://127.0.0.1:8787. The API key is created on first run and printed by node scripts/show-key.mjs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a Trellis query look like?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "POST to /v1/collections/:collection/query with a filter, sort and limit in the JSON body, for example {\"filter\":{\"team\":\"research\",\"level\":{\"$gte\":5}},\"sort\":\"-level\",\"limit\":3}. The response contains a total plus the matching documents."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which filter operators does Trellis support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "$eq, $ne, $gt, $gte, $lt, $lte, $in, $nin, $exists, $contains and $like, combined with $and and $or. Field names are validated as identifiers and every value is passed as a bound SQL parameter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Trellis need a separate database server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The database is a single SQLite file, data/trellis.db by default, created on first run in write-ahead-logging mode. There is no daemon to install, configure or manage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Trellis a good fit for production use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trellis is deliberately small: one process, one writer, no joins and no cursor pagination. It fits prototypes, local tools and single-node services where a single .db file is the source of truth. Larger workloads need a client-server database."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -31,6 +170,7 @@
       <a href="#features">Features</a>
       <a href="#playground">Playground</a>
       <a href="#api">API</a>
+      <a href="#faq">FAQ</a>
       <a href="https://github.com/abduljaleel/trellisdb" rel="noopener">GitHub</a>
     </nav>
     <a class="nav-cta" href="#quickstart">Get started</a>
@@ -87,6 +227,34 @@
 <span class="c-out">  { "total": 2, "documents": [ { "id": "alan", … } ] }</span></code></pre>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== answer -->
+  <section class="answer" id="about" aria-labelledby="about-title">
+    <div class="wrap answer-grid">
+      <div>
+        <h2 id="about-title">What is Trellis?</h2>
+        <p class="answer-lead">
+          <strong>Trellis is a small JSON document database.</strong> It stores JSON documents
+          in SQLite and exposes them over a REST API with a JSON filter language. It is
+          written in JavaScript for Node 22 and has no npm dependencies.
+        </p>
+        <p class="answer-more">
+          Documents live in one SQLite table as JSON text, and a filter compiles to
+          <code>json_extract</code> comparisons with bound parameters. The whole database is a
+          single <code>.db</code> file, so there is no server to install and nothing to configure.
+        </p>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Written in</dt><dd>JavaScript, ES modules</dd></div>
+        <div><dt>Runs on</dt><dd>Node 22.5 or newer</dd></div>
+        <div><dt>Storage</dt><dd>SQLite, one file</dd></div>
+        <div><dt>Dependencies</dt><dd>None</dd></div>
+        <div><dt>Interface</dt><dd>REST over HTTP</dd></div>
+        <div><dt>Source</dt><dd><a href="https://github.com/abduljaleel/trellisdb" rel="noopener">abduljaleel/trellisdb</a></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -333,6 +501,69 @@
           <h3>One process</h3>
           <p>Single writer. The <span class="inline-code">.db</span> file is the shared state — copy the file, not the server.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================== faq -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">Questions Trellis answers.</h2>
+        <p class="section-sub">
+          Short, factual answers — the same text is published as FAQPage structured data in
+          this page's source, so search engines and answer engines can quote it directly.
+        </p>
+      </header>
+
+      <div class="faq">
+        <article class="qa" data-reveal>
+          <h3>What is Trellis?</h3>
+          <p>Trellis is a small JSON document database. It stores JSON documents in SQLite and
+            exposes them over a REST API with a JSON filter language. It is written in JavaScript
+            for Node 22 and has no npm dependencies.</p>
+        </article>
+
+        <article class="qa" data-reveal>
+          <h3>How do I install and start Trellis?</h3>
+          <p>There is nothing to install. Trellis needs Node 22.5 or newer and uses the built-in
+            <code>node:sqlite</code> module. Clone the repository, run <code>node server.mjs</code>,
+            and it listens on <code>http://127.0.0.1:8787</code>. The API key is created on first run
+            and printed by <code>node scripts/show-key.mjs</code>.</p>
+        </article>
+
+        <article class="qa" data-reveal>
+          <h3>What does a Trellis query look like?</h3>
+          <p>POST to <code>/v1/collections/:collection/query</code> with a filter, sort and limit in
+            the JSON body, for example
+            <code>{"filter":{"team":"research","level":{"$gte":5}},"sort":"-level","limit":3}</code>.
+            The response contains a <code>total</code> plus the matching documents.</p>
+        </article>
+
+        <article class="qa" data-reveal>
+          <h3>Which filter operators does Trellis support?</h3>
+          <p><code>$eq</code>, <code>$ne</code>, <code>$gt</code>, <code>$gte</code>, <code>$lt</code>,
+            <code>$lte</code>, <code>$in</code>, <code>$nin</code>, <code>$exists</code>,
+            <code>$contains</code> and <code>$like</code>, combined with <code>$and</code> and
+            <code>$or</code>. Field names are validated as identifiers and every value is passed as a
+            bound SQL parameter.</p>
+        </article>
+
+        <article class="qa" data-reveal>
+          <h3>Does Trellis need a separate database server?</h3>
+          <p>No. The database is a single SQLite file, <code>data/trellis.db</code> by default, created
+            on first run in write-ahead-logging mode. There is no daemon to install, configure or
+            manage.</p>
+        </article>
+
+        <article class="qa" data-reveal>
+          <h3>Is Trellis a good fit for production use?</h3>
+          <p>Trellis is deliberately small: one process, one writer, no joins and no cursor
+            pagination. It fits prototypes, local tools and single-node services where a single
+            <code>.db</code> file is the source of truth. Larger workloads need a client-server
+            database.</p>
+        </article>
       </div>
     </div>
   </section>

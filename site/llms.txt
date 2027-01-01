@@ -1,0 +1,42 @@
+# Trellis
+
+> Trellis is a small JSON document database. It stores JSON documents in SQLite and exposes them over a REST API with a JSON filter language. It is written in JavaScript for Node 22 and has no npm dependencies.
+
+Trellis is an embedded database for single-node services, prototypes and local tools. There is no daemon to install: the database is one SQLite file created on first run, and the HTTP server is a single Node process.
+
+## Pages
+
+- [Landing page](https://trellis-db.sandboxes.club/): overview, filter playground, API table and FAQ
+- [API reference](https://github.com/abduljaleel/trellisdb/blob/main/api.md): every route, operator and error code
+- [README](https://github.com/abduljaleel/trellisdb/blob/main/README.md): quick start, architecture, limits
+- [Source code](https://github.com/abduljaleel/trellisdb)
+
+## Facts
+
+- Language: JavaScript (ES modules)
+- Runtime: Node 22.5 or newer, using the built-in `node:sqlite` module
+- Storage: SQLite, one file (`data/trellis.db`), write-ahead logging enabled
+- Dependencies: none
+- Interface: REST over HTTP on `http://127.0.0.1:8787`
+- Authentication: bearer key, minted on first run
+- Version: 0.1.0
+
+## Quick start
+
+    node seed.mjs
+    node server.mjs
+    node scripts/show-key.mjs
+
+## Example query
+
+    POST /v1/collections/people/query
+    Authorization: Bearer <key>
+    {"filter":{"team":"research","level":{"$gte":5}},"sort":"-level","limit":3}
+
+## Filter operators
+
+`$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`, `$nin`, `$exists`, `$contains`, `$like`, combined with `$and` and `$or`. Field names are validated as identifiers and every value is passed as a bound SQL parameter.
+
+## Limits
+
+No joins, shallow `PATCH` merges, offset pagination (no cursors), single writer, no full-text search.

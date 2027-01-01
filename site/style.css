@@ -656,6 +656,86 @@ select { font-size: 12.6px; cursor: pointer; }
 .limit h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 640; }
 .limit p { margin: 0; color: var(--muted); font-size: 13.8px; }
 
+/* -------------------------------------------------- answer + faq (AEO) */
+
+.answer { padding: 56px 0; border-top: 1px solid var(--line); }
+.answer-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 34px;
+  align-items: start;
+}
+.answer-grid > * { min-width: 0; }
+.answer-lead { font-size: 17px; line-height: 1.62; margin: 0; }
+.answer-lead strong { font-weight: 640; }
+.answer-more { margin: 14px 0 0; color: var(--muted); font-size: 14.6px; }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.facts > div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 13px;
+  box-shadow: var(--shadow);
+}
+.facts dt {
+  font-family: var(--mono);
+  font-size: 10.4px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.facts dd { margin: 3px 0 0; font-size: 14px; font-weight: 600; }
+@media (max-width: 860px) {
+  .answer-grid { grid-template-columns: 1fr; gap: 26px; }
+}
+@media (max-width: 460px) {
+  .facts { grid-template-columns: 1fr; }
+}
+
+.faq { display: grid; gap: 12px; max-width: 900px; }
+.qa {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.qa h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 640;
+  letter-spacing: -0.012em;
+}
+.qa h3::before {
+  content: "Q";
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--yellow);
+  border-radius: 3px;
+  padding: 1px 6px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+.qa p { margin: 0; color: var(--muted); font-size: 14.6px; }
+.qa code {
+  font-family: var(--mono);
+  font-size: 12.4px;
+  color: var(--ink);
+  background: #f2f2f2;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
 /* ------------------------------------------------------------------ cta */
 
 .cta-band {
