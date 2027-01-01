@@ -1,9 +1,41 @@
 {
-  "name": "trellis",
+  "name": "trellisdb",
   "version": "0.1.0",
-  "description": "Trellis — a small JSON document database on SQLite with a REST API.",
+  "description": "A JSON document database in one file: SQLite storage, a REST API and JSON filters, with zero dependencies.",
   "type": "module",
-  "private": true,
+  "license": "MIT",
+  "author": "abduljaleel",
+  "homepage": "https://abduljaleel.github.io/trellisdb/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abduljaleel/trellisdb.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abduljaleel/trellisdb/issues"
+  },
+  "keywords": [
+    "database",
+    "json",
+    "document",
+    "sqlite",
+    "nosql",
+    "rest",
+    "api",
+    "embedded"
+  ],
+  "bin": {
+    "trellis": "bin/trellis.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "scripts",
+    "server.mjs",
+    "seed.mjs",
+    "api.md",
+    "LICENSE",
+    "README.md"
+  ],
   "engines": {
     "node": ">=22.5.0"
   },

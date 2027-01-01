@@ -6,7 +6,8 @@ versioned documents — four Node modules and zero npm dependencies.
 [![node](https://img.shields.io/badge/node-%E2%89%A522.5-1a1a1a)](https://nodejs.org)
 [![dependencies](https://img.shields.io/badge/dependencies-0-fff100)](package.json)
 [![tests](https://img.shields.io/badge/tests-10%20passing-1a1a1a)](#tests)
-[![site](https://img.shields.io/badge/site-trellis--db.sandboxes.club-2eafff)](https://trellis-db.sandboxes.club)
+[![license](https://img.shields.io/badge/license-MIT-1a1a1a)](LICENSE)
+[![site](https://img.shields.io/badge/site-abduljaleel.github.io%2Ftrellisdb-2eafff)](https://abduljaleel.github.io/trellisdb/)
 
 ![Trellis landing page](docs/screenshot-hero.png)
 
@@ -18,9 +19,22 @@ Requires Node 22.5 or newer — that is the only requirement. `node:sqlite` is b
 so there is nothing to install and no native build step.
 
 ```bash
+npx trellisdb                 # or: npm i -g trellisdb && trellis
+```
+
+From a clone:
+
+```bash
 node seed.mjs                 # optional: 2 collections, 10 demo documents
 node server.mjs               # http://127.0.0.1:8787
 node scripts/show-key.mjs     # print the API key minted on first run
+```
+
+The CLI accepts `--db <file>`, `--port <n>`, `--host <addr>`, `--open` (no auth), `--help`:
+
+```bash
+trellis --db ./notes.db --port 9000
+trellis --help
 ```
 
 Then ask it something:
@@ -63,7 +77,7 @@ curl -s -X POST localhost:8787/v1/collections/people/query \
 
 ### Try the filter language
 
-The [landing page](https://trellis-db.sandboxes.club) runs a live playground over five
+The [landing page](https://abduljaleel.github.io/trellisdb/) runs a live playground over five
 sample rows, with operator chips and a response table — no server needed.
 
 ![Playground](docs/screenshot-playground.png)
@@ -193,4 +207,4 @@ you will see an `ExperimentalWarning` on startup. That is expected.
 
 ## License
 
-No license file yet — add one before distributing.
+[MIT](LICENSE) © abduljaleel.

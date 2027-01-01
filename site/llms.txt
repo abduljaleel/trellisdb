@@ -6,7 +6,7 @@ Trellis is an embedded database for single-node services, prototypes and local t
 
 ## Pages
 
-- [Landing page](https://trellis-db.sandboxes.club/): overview, filter playground, API table and FAQ
+- [Landing page](https://abduljaleel.github.io/trellisdb/): overview, filter playground, API table and FAQ
 - [API reference](https://github.com/abduljaleel/trellisdb/blob/main/api.md): every route, operator and error code
 - [README](https://github.com/abduljaleel/trellisdb/blob/main/README.md): quick start, architecture, limits
 - [Source code](https://github.com/abduljaleel/trellisdb)
