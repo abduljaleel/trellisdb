@@ -1,0 +1,10 @@
+# runtime state — the database holds API keys, never commit it
+data/
+*.db
+*.db-shm
+*.db-wal
+
+node_modules/
+.DS_Store
+*.log
+.freepi/

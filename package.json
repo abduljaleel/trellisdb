@@ -1,0 +1,16 @@
+{
+  "name": "trellis",
+  "version": "0.1.0",
+  "description": "Trellis — a small JSON document database on SQLite with a REST API.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "seed": "node seed.mjs"
+  }
+}

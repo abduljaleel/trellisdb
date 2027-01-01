@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trellis — a JSON document database in one file</title>
+<meta name="description" content="Trellis is a small JSON document database: SQLite storage, a REST API, JSON filters, versioned documents, zero dependencies.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true">
+  <span class="a1"></span>
+  <span class="a2"></span>
+  <span class="a3"></span>
+</div>
+<div class="spotlight" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 20V4M8 20V4M13 20V4M18 20V4"/>
+        <path d="M2 8h20M2 14h20" stroke="#d8cf00"/>
+      </svg>
+      <span>Trellis</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#playground">Playground</a>
+      <a href="#api">API</a>
+      <a href="https://github.com/abduljaleel/trellisdb" rel="noopener">GitHub</a>
+    </nav>
+    <a class="nav-cta" href="#quickstart">Get started</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================================================ hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge rise d1"><span class="pulse"></span>v0.1.0 &middot; zero dependencies</span>
+        <h1 class="rise d2">A JSON document database <span class="grad">in one file.</span></h1>
+        <p class="lede rise d3">
+          Trellis stores documents in SQLite, version-bumps every write, and answers
+          JSON filters over a small REST API. Four Node modules, no npm install,
+          nothing to deploy but your own process.
+        </p>
+        <div class="cta rise d4">
+          <a class="btn primary" href="#quickstart">Start in three commands</a>
+          <a class="btn ghost" href="#playground">Try a filter</a>
+        </div>
+        <dl class="stats rise d5">
+          <div><dt>npm dependencies</dt><dd>0</dd></div>
+          <div><dt>Route shapes</dt><dd>6</dd></div>
+          <div><dt>Tests passing</dt><dd>10</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-term rise d3">
+        <div class="terminal">
+          <div class="term-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="term-title">~/code/trellis</span>
+            <button class="copy" data-copy="qs" type="button">Copy</button>
+          </div>
+          <pre><code id="qs"><span class="c-dim"># 1 — seed a demo database</span>
+<span class="c-prompt">$</span> node seed.mjs
+<span class="c-out">  Seeded data/trellis.db — 2 collections, 10 documents</span>
+
+<span class="c-dim"># 2 — serve it</span>
+<span class="c-prompt">$</span> node server.mjs
+<span class="c-out">  [trellis] v0.1.0 listening on http://127.0.0.1:8787</span>
+<span class="c-out">  [trellis] bootstrapped an API key (tr_Sc…)</span>
+
+<span class="c-dim"># 3 — ask a question</span>
+<span class="c-prompt">$</span> curl -s -X <span class="c-fn">POST</span> localhost:8787/v1/collections/people/query \
+    -H <span class="c-str">"Authorization: Bearer $KEY"</span> \
+    -H <span class="c-str">'content-type: application/json'</span> \
+    -d <span class="c-str">'{"filter":{"team":"research","level":{"$gte":5}},
+         "sort":"-level"}'</span>
+
+<span class="c-out">  { "total": 2, "documents": [ { "id": "alan", … } ] }</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>sqlite <b>3.54</b></span><span>/</span>
+      <span>wal journaling</span><span>/</span>
+      <span>json_extract filters</span><span>/</span>
+      <span>bound parameters</span><span>/</span>
+      <span>acid batches</span><span>/</span>
+      <span>document <b>version++</b></span><span>/</span>
+      <span>bearer keys</span><span>/</span>
+      <span>schema migrations</span><span>/</span>
+      <span>node <b>22</b></span><span>/</span>
+      <span>zero dependencies</span><span>/</span>
+      <span>sqlite <b>3.54</b></span><span>/</span>
+      <span>wal journaling</span><span>/</span>
+      <span>json_extract filters</span><span>/</span>
+      <span>bound parameters</span><span>/</span>
+      <span>acid batches</span><span>/</span>
+      <span>document <b>version++</b></span><span>/</span>
+      <span>bearer keys</span><span>/</span>
+      <span>schema migrations</span><span>/</span>
+      <span>node <b>22</b></span><span>/</span>
+      <span>zero dependencies</span><span>/</span>
+    </div>
+  </div>
+
+  <!-- =========================================================== how -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <span class="kicker">How it works</span>
+        <h2>Three moves between a request and your data.</h2>
+        <p class="section-sub">
+          No query planner, no wire protocol, no daemon. A filter compiles to one
+          SQL statement against a single table.
+        </p>
+      </header>
+
+      <div class="pipeline">
+        <article class="step" data-reveal>
+          <span class="step-num">01</span>
+          <h3>Filter arrives as JSON</h3>
+          <p>
+            <code>{"team":"research"}</code> — or with operators, ranges,
+            <code>$in</code>, <code>$or</code>. Field names are checked against
+            an identifier rule; every value becomes a bound parameter.
+          </p>
+        </article>
+        <article class="step" data-reveal>
+          <span class="step-num">02</span>
+          <h3>It compiles to SQL</h3>
+          <p>
+            Each key turns into <code>json_extract(body, '$.field') ?</code> with a
+            prepared placeholder. Sorts resolve the same way, so injection has
+            nowhere to land.
+          </p>
+        </article>
+        <article class="step" data-reveal>
+          <span class="step-num">03</span>
+          <h3>SQLite answers</h3>
+          <p>
+            One <code>documents</code> table, WAL journaling on, reads never blocked
+            by writes. You get the page back with <code>total</code>, <code>version</code>
+            and timestamps attached.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= features -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <span class="kicker">Features</span>
+        <h2>Small surface, real behaviour.</h2>
+        <p class="section-sub">Everything here is covered by the test suite. Nothing is a roadmap wish.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
+          <h3>Filters in JSON</h3>
+          <p>Equality, ranges, <span class="inline-code">$in</span>, <span class="inline-code">$contains</span>, <span class="inline-code">$exists</span>, and <span class="inline-code">$and</span>/<span class="inline-code">$or</span> nesting.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 20h14"/></svg></div>
+          <h3>Versioned writes</h3>
+          <p>Every document carries <span class="inline-code">version</span>, <span class="inline-code">created_at</span> and <span class="inline-code">updated_at</span>. PATCH merges, PUT replaces, both bump the count.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
+          <h3>SQLite underneath</h3>
+          <p>WAL, foreign keys, busy timeout. Your data is one <span class="inline-code">.db</span> file to copy, back up, or open in any SQLite client.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M15 7a4 4 0 1 1 0 8H9a4 4 0 1 1 0-8z"/><path d="M12 9v6"/></svg></div>
+          <h3>Bearer API keys</h3>
+          <p>A bootstrap key is minted on first run and enforced on every <span class="inline-code">/v1</span> route. <span class="inline-code">TRELLIS_OPEN=1</span> disables it locally.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16v10H4z"/><path d="M9 7v10"/></svg></div>
+          <h3>Atomic batches</h3>
+          <p>Post <span class="inline-code">{"documents":[…]}</span> and get all-or-nothing inserts inside one transaction — one duplicate id rolls back the lot.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg></div>
+          <h3>Zero dependencies</h3>
+          <p>Four ES modules plus the Node standard library. No lockfile, no build step, no native compile, no <span class="inline-code">node_modules</span>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= playground -->
+  <section class="section" id="playground">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <span class="kicker">Playground</span>
+        <h2>Try the filter language.</h2>
+        <p class="section-sub">
+          A live demo running in this page over five sample rows. The server applies the
+          same semantics, compiled to SQL instead of JavaScript.
+        </p>
+      </header>
+
+      <div class="play">
+        <div class="panel">
+          <div class="panel-head">
+            <span>Query</span>
+            <span>POST /v1/collections/people/query</span>
+          </div>
+          <div class="panel-body">
+            <div class="chips">
+              <button class="chip" type="button" data-chip='{"level":{"$gte":6}}'>$gte</button>
+              <button class="chip" type="button" data-chip='{"team":{"$in":["data","platform"]}}'>$in</button>
+              <button class="chip" type="button" data-chip='{"name":{"$contains":"a"}}'>$contains</button>
+              <button class="chip" type="button" data-chip='{"active":true}'>active</button>
+              <button class="chip" type="button" data-chip='{"$or":[{"level":{"$gt":6}},{"team":"data"}]}'>$or</button>
+              <button class="chip" type="button" data-chip='{}'>reset</button>
+            </div>
+
+            <label class="editor-label" for="filter">filter</label>
+            <textarea id="filter" spellcheck="false">{"team":"research","level":{"$gte":5},"$or":[{"active":true},{"level":{"$gt":6}}]}</textarea>
+
+            <div class="controls">
+              <div>
+                <label class="editor-label" for="sort">sort</label>
+                <select id="sort">
+                  <option value="-level">-level — highest first</option>
+                  <option value="level">level — lowest first</option>
+                  <option value="name">name — A to Z</option>
+                  <option value="-joined">-joined — newest first</option>
+                </select>
+              </div>
+              <div class="narrow">
+                <label class="editor-label" for="limit">limit</label>
+                <select id="limit">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="5" selected>5</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="btn run" id="run" type="button">Run query</button>
+            <div class="err" id="err" hidden></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span>Response</span>
+            <span id="meta">total 0</span>
+          </div>
+          <div class="panel-body resp">
+            <table>
+              <thead>
+                <tr><th>id</th><th>name</th><th>team</th><th>level</th><th>active</th></tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================== api -->
+  <section class="section" id="api">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <span class="kicker">API surface</span>
+        <h2>Six route shapes cover everything.</h2>
+        <p class="section-sub">
+          <span class="inline-code">:c</span> is a collection name, <span class="inline-code">:id</span>
+          a document id. Errors always come back as
+          <span class="inline-code">{"error":{"code":"…","message":"…"}}</span>.
+        </p>
+      </header>
+
+      <div class="api-table" data-reveal>
+        <div class="api-row head"><span>Method</span><span>Path</span><span>Does</span></div>
+        <div class="api-row"><span class="method get">GET</span><span class="path">/healthz</span><span class="desc">Liveness check — the only route without a key</span></div>
+        <div class="api-row"><span class="method post">POST</span><span class="path">/v1/collections</span><span class="desc">Create a collection — <span class="inline-code">{"name":"orders"}</span></span></div>
+        <div class="api-row"><span class="method get">GET</span><span class="path">/v1/collections</span><span class="desc">List collections with document counts</span></div>
+        <div class="api-row"><span class="method post">POST</span><span class="path">/v1/collections/:c/docs</span><span class="desc">Insert a document, or an atomic <span class="inline-code">{"documents":[…]}</span> batch</span></div>
+        <div class="api-row"><span class="method get">GET</span><span class="path">/v1/collections/:c/docs</span><span class="desc">Query with <span class="inline-code">?filter=</span>, <span class="inline-code">?sort=</span>, <span class="inline-code">?limit=</span></span></div>
+        <div class="api-row"><span class="method post">POST</span><span class="path">/v1/collections/:c/query</span><span class="desc">Same query, filter sent as a JSON body</span></div>
+        <div class="api-row"><span class="method get">GET</span><span class="path">/v1/collections/:c/docs/:id</span><span class="desc">Fetch one document</span></div>
+        <div class="api-row"><span class="method patch">PATCH</span><span class="path">/v1/collections/:c/docs/:id</span><span class="desc">Shallow merge, bumps <span class="inline-code">version</span></span></div>
+        <div class="api-row"><span class="method put">PUT</span><span class="path">/v1/collections/:c/docs/:id</span><span class="desc">Replace the whole document</span></div>
+        <div class="api-row"><span class="method del">DELETE</span><span class="path">/v1/collections/:c/docs/:id</span><span class="desc">Remove a document</span></div>
+        <div class="api-row"><span class="method get">GET</span><span class="path">/v1/stats</span><span class="desc">Counts, storage bytes, engine version, uptime</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================== limits -->
+  <section class="section" id="limits">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <span class="kicker">Honest limits</span>
+        <h2>Small by design — here is where it stops.</h2>
+      </header>
+
+      <div class="limits">
+        <div class="limit" data-reveal>
+          <h3>No joins</h3>
+          <p>One collection per query. Denormalise into the document, or make a second call.</p>
+        </div>
+        <div class="limit" data-reveal>
+          <h3>Shallow PATCH</h3>
+          <p>Merging is top-level only. No <span class="inline-code">$set</span> or <span class="inline-code">$unset</span> operators yet.</p>
+        </div>
+        <div class="limit" data-reveal>
+          <h3>Offset pagination</h3>
+          <p><span class="inline-code">limit</span> and <span class="inline-code">offset</span> only, capped at 1000 rows per page. No cursors.</p>
+        </div>
+        <div class="limit" data-reveal>
+          <h3>One process</h3>
+          <p>Single writer. The <span class="inline-code">.db</span> file is the shared state — copy the file, not the server.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================== cta -->
+  <section class="section cta-band" id="quickstart">
+    <div class="wrap">
+      <h2 data-reveal>Run it in ten seconds.</h2>
+      <p class="section-sub" data-reveal>Node 22 is the only requirement. No install step.</p>
+      <div class="cta" data-reveal>
+        <a class="btn primary" href="#playground">Try the playground</a>
+        <a class="btn ghost" href="#api">Read the API</a>
+      </div>
+      <pre class="code-card" data-reveal><code><span class="c-prompt">$</span> cd ~/code/trellis
+<span class="c-prompt">$</span> node seed.mjs && node server.mjs
+<span class="c-prompt">$</span> node scripts/show-key.mjs   <span class="c-dim"># the API key</span>
+<span class="c-prompt">$</span> npm test                      <span class="c-dim"># 10 tests</span></code></pre>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-row">
+      <span class="foot-brand">
+        <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="#fff100" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 20V4M8 20V4M13 20V4M18 20V4"/>
+          <path d="M2 8h20M2 14h20" stroke="#6f6800"/>
+        </svg>
+        Trellis
+      </span>
+      <span>JSON documents &middot; SQLite storage &middot; HTTP access &middot;
+        <a href="https://github.com/abduljaleel/trellisdb" rel="noopener">GitHub</a></span>
+    </div>
+    <p class="foot-note">
+      The playground runs on the five rows embedded in this page; the API it documents
+      serves <span class="inline-code">127.0.0.1:8787</span> on your own machine.
+    </p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
